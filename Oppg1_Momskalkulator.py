@@ -15,6 +15,7 @@ def momskalkulator():
     momsliste = []
     inkl_moms = []
     dekorasjon = "¨" * 60
+    dekorasjon2 = "¤" * 60
 
     print(dekorasjon)
     print("Velkommen til momskalkulatoren!")
@@ -27,6 +28,7 @@ def momskalkulator():
             print("Ugyldig beløp.")
             continue
 
+        
         if pris == 0:
             break
 
@@ -44,7 +46,7 @@ def momskalkulator():
             except EOFError:
                 print("Ugyldig input.")
                 continue
-
+            # 
             if moms_med == "ja":
                 inkl_moms.append(1)
                 break
@@ -62,6 +64,8 @@ def momskalkulator():
     moms_15 = 0
     moms_25 = 0
 
+    print(dekorasjon)
+
     for i in range(len(varepris)):
         if inkl_moms[i] == 1:
             total_u_moms = uten_moms(varepris[i], momsliste[i])
@@ -73,6 +77,8 @@ def momskalkulator():
         print(f"Totalpris med moms: {total_m_moms}kr")
         print(f"Totalpris uten moms: {total_u_moms}kr")
         print("Samlet momskostnad:", total_m_moms - total_u_moms)
+
+        print(dekorasjon)
 
         total += total_m_moms
         if momsliste[i] == 12:
@@ -89,3 +95,5 @@ def momskalkulator():
         print(f"Hvor mange kroner du betalte tilsammen på 15% momssats: {moms_15}kr")
     if moms_25 > 0:
         print(f"Hvor mange kroner du betalte tilsammen på 25% momssats: {moms_25}kr")
+
+    print(dekorasjon2)
