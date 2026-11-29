@@ -121,3 +121,17 @@ def skattekalkulator():
     print(f"Netto per måned: {netto / 12:.2f} kr")
     print(dekorasjon3)
     print(dekorasjon2)
+
+
+############################################################################
+# Mulighet til å formatere tallene til å vise tusenskiller og to desimaler,
+# men det er ikke implementert i denne versjonen da det er utenfor PE1.
+
+# F.eks.:
+# brutto = 600000
+# print(f"Brutto årslønn: {brutto:,.2f} kr")
+# Output vil bli: Brutto årslønn: 600,000.00 kr
+
+# for å få formatet til å bli "600 000,00 kr" kan man bruke:
+# tall = f"{brutto:,.2f}".replace(",", " ").replace(".", ",")
+############################################################################
