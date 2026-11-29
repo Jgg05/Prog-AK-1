@@ -1,6 +1,6 @@
 # Oppg2 Vekselautomat KAIF
 
-def vekselkurser():
+def vekselautomat():
     dekorasjon = "¨" * 60
 
     try:

@@ -12,7 +12,7 @@ dekorasjon2 = "¤" * 60
 # 4. print Dekorasjon
 # 5. Spør brukeren om valg
 # 6. Hvis valg er 1, kjør Momskalkulator
-# 7. Hvis valg er 2, kjør Vekselkurskalkulator
+# 7. Hvis valg er 2, kjør Vekselautomat
 # 8. Hvis valg er 3, kjør Inflasjonskalkulator
 # 9. Hvis valg er 4, kjør Sparekalkulator
 # 10. Hvis valg er 5, kjør Lånekalkulator
@@ -32,7 +32,7 @@ while True:
     print(dekorasjon)
     print("Menyvalg:")
     print("1. Momskalkulator")
-    print("2. Vekselkurskalkulator")
+    print("2. Vekselautomat")
     print("3. Inflasjonskalkulator")
     print("4. Sparekalkulator")
     print("5. Lønnskalkulator")
@@ -59,8 +59,8 @@ while True:
         from Oppg1_Momskalkulator import momskalkulator
         momskalkulator()
     elif valg == 2:
-        from Oppg2_Vekselkurskalkulator import vekselkurser
-        vekselkurser()
+        from Oppg2_Vekselautomat import vekselautomat
+        vekselautomat()
     elif valg == 3:
         from Oppg3_Inflasjonskalkulator import inflasjonskalkulator
         inflasjonskalkulator()
@@ -99,7 +99,7 @@ while True:
             if valg == 1:
                 momskalkulator()
             elif valg == 2:
-                vekselkurser()
+                vekselautomat()
             elif valg == 3:
                 inflasjonskalkulator()
             elif valg == 4:
@@ -111,7 +111,7 @@ while True:
             elif valg == 7:
                 skattekalkulator()
             elif valg == 8:
-                pensjon_og_livslønn_kalkulator()
+                Oppg8_Pensjon_og_livslønn_kalkulator.pensjon_og_livslønn_kalkulator()
         elif igjen == "nei":
             print(dekorasjon)
             print("Tilbake til menyen.")
