@@ -38,11 +38,21 @@ def momskalkulator():
             continue
 
         print(dekorasjon)
-        moms_med = input("Skriv 1 hvis det er inkludert moms og 0 hvis det er uten: ")
-        if moms_med == "1":
-            inkl_moms.append(1)
-        else:
-            inkl_moms.append(0)
+        while True:
+            try:
+                moms_med = input("Er momsen inkludert i prisen? (Ja/Nei): ").strip().lower()
+            except EOFError:
+                print("Ugyldig input.")
+                continue
+
+            if moms_med == "ja":
+                inkl_moms.append(1)
+                break
+            elif moms_med == "nei":
+                inkl_moms.append(0)
+                break
+            else:
+                print("Ugyldig input. Skriv 'ja' eller 'nei'.")
 
         varepris.append(pris)
         momsliste.append(momsprosent)
