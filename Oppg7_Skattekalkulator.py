@@ -44,7 +44,7 @@ def skattekalkulator():
     # Starter kalkulatoren og spør om brutto årsinntekt
     dekorasjon = "¨" * 60
     dekorasjon2 = "¤" * 60
-    print(dekorasjon)
+    print(dekorasjon2)
     print("Velkommen til skattekalkulatoren!")
     print(dekorasjon)
     
