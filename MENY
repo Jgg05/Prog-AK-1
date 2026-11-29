@@ -5,26 +5,6 @@
 dekorasjon = "¨" * 60
 dekorasjon2 = "¤" * 60
 
-# Pseudokode:
-# 1. print Velkommen til kalkulatoren
-# 2. print Dekorasjon
-# 3. print Menyvalg
-# 4. print Dekorasjon
-# 5. Spør brukeren om valg
-# 6. Hvis valg er 1, kjør Momskalkulator
-# 7. Hvis valg er 2, kjør Vekselautomat
-# 8. Hvis valg er 3, kjør Inflasjonskalkulator
-# 9. Hvis valg er 4, kjør Sparekalkulator
-# 10. Hvis valg er 5, kjør Lånekalkulator
-# 11. Hvis valg er 6, kjør Budsjett og personlig økonomi kalkulator
-# 12. Hvis valg er 7, kjør Skattekalkulator
-# 13. Hvis valg er 8, kjør Pensjon og livslønn kalkulator
-# 14. Hvis valg er 9, avslutt programmet
-# 15. Etter hver kalkulator er kjørt, print Dekorasjon og print "Takk for at du brukte kalkulatoren!" og
-#     la bruker kjøre samme kalkulator eller gå tilbake til menyen.
-# 16. Hvis valg er ugyldig, print "Ugyldig valg, prøv igjen."
-# 17. Når brukeren velger å avslutte programmet, print "Takk for at du brukte kalkulatorprogrammet!" og avslutt programmet.
-
 # Programmet skriver ut menyen og lar brukeren velge mellom de 8 kalkulatorene.
 while True:
     print(dekorasjon2)
