@@ -25,5 +25,16 @@ def lønnskalk(timelønn, timer_uke, overtidstimer_mnd, overtids_tillegg, skatte
 
 
 
-lønnskalk(250, 40, 12, 150, 22)
+def lønnskalkulator():
+    try:
+        timelønn = float(input("Skriv inn timelønn: "))
+        timer_uke = float(input("Skriv inn arbeidstimer per uke: "))
+        overtidstimer_mnd = float(input("Skriv inn overtidstimer per måned: "))
+        overtids_tillegg = float(input("Skriv inn overtids tillegg per time: "))
+        skatteprosent = float(input("Skriv inn skatteprosent: "))
+    except (ValueError, EOFError):
+        print("Ugyldig tall.")
+        return
+
+    lønnskalk(timelønn, timer_uke, overtidstimer_mnd, overtids_tillegg, skatteprosent)
 

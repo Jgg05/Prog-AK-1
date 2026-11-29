@@ -8,3 +8,6 @@
 # 3. Spør om inflasjonsrate
 # 4. Kalkuler økning for hvert år
 # 5. Vis resultatene
+
+def inflasjonskalkulator():
+    print("Inflasjonskalkulatoren er ikke ferdig implementert ennå.")

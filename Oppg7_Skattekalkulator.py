@@ -111,6 +111,3 @@ def skattekalkulator():
     print(f"Personfradrag: {PERSONFRADRAG:.2f} kr")
     print(f"Alminnelig inntekt: {alminnelig_inntekt:.2f} kr")
     print(dekorasjon2)
-
-# Kjører funksjonen for å starte skattekalkulatoren (bare for testing, fjernes etter MENY-filen er ferdig)
-skattekalkulator()
