@@ -1,16 +1,16 @@
 # Oppg1 Momskalkulator ISAK
 
+# Utregninger for pris
 def med_moms(pris, momsprosent):
     totalpris = pris * (1 + momsprosent / 100)
     return round(totalpris, 1)
-
-
 def uten_moms(pris, momsprosent):
     totalpris = pris * (1 - momsprosent / 100)
     return round(totalpris, 1)
 
-
+# Definerer at dette er mom's calculator til menyen.
 def momskalkulator():
+    # Lister som er i bruk hvis brukeren har flere varer.
     varepris = []
     momsliste = []
     inkl_moms = []
@@ -18,7 +18,7 @@ def momskalkulator():
 
     print(dekorasjon)
     print("Velkommen til momskalkulatoren!")
-
+    # Hele denne while-løkka kaller jeg for informasjonssamleren!
     while True:
         print(dekorasjon)
         try:
