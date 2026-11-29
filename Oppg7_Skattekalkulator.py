@@ -41,9 +41,10 @@ def skattekalkulator():
     PERSONFRADRAG = 100000
 
 
-    # Starter kalkulatoren og spør om brutto årsinntekt
+    # Starter kalkulatoren, setter opp dekorasjonene og printer velkomstmelding.
     dekorasjon = "¨" * 60
     dekorasjon2 = "¤" * 60
+    dekorasjon3 = "=" * 60
     print(dekorasjon2)
     print("Velkommen til skattekalkulatoren!")
     print(dekorasjon)
@@ -94,20 +95,29 @@ def skattekalkulator():
     skatteprosent = total_skatt / brutto * 100 if brutto > 0 else 0
 
     # Viser resultatene
-    print(dekorasjon)
-    print("Resultater")
-    print(dekorasjon)
+    print(dekorasjon3)
+    print("  RESULTATER")
+    print(dekorasjon3)
+
+    print("\n--- Inntekt ---")
     print(f"Brutto årslønn: {brutto:.2f} kr")
+    print(f"Brutto per måned: {brutto / 12:.2f} kr")
+
+    print("\n--- Fradrag ---")
     print(f"Fradrag: {fradrag:.2f} kr")
+    print(f"Minstefradrag: {minstefradrag:.2f} kr")
+    print(f"Personfradrag: {PERSONFRADRAG:.2f} kr")
+    print(f"Alminnelig inntekt: {alminnelig_inntekt:.2f} kr")
+
+    print("\n--- Skatt og avgifter ---")
     print(f"Skatt på alminnelig inntekt: {skatt_alminnelig:.2f} kr")
     print(f"Trinnskatt: {trinnskatt:.2f} kr")
     print(f"Trygdeavgift: {trygdeavgift:.2f} kr")
     print(f"Total skatt: {total_skatt:.2f} kr")
     print(f"Effektiv skattesats: {skatteprosent:.2f} %")
-    print(f"Brutto per måned: {brutto / 12:.2f} kr")
-    print(f"Netto per måned: {netto / 12:.2f} kr")
+
+    print("\n--- Netto lønn ---")
     print(f"Netto årslønn: {netto:.2f} kr")
-    print(f"Minstefradrag: {minstefradrag:.2f} kr")
-    print(f"Personfradrag: {PERSONFRADRAG:.2f} kr")
-    print(f"Alminnelig inntekt: {alminnelig_inntekt:.2f} kr")
+    print(f"Netto per måned: {netto / 12:.2f} kr")
+    print(dekorasjon3)
     print(dekorasjon2)
