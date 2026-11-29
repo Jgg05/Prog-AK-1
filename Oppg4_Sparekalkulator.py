@@ -1,6 +1,7 @@
 # Oppg4 Sparekalkulator Isak
-# Spør om oppstarts beløp, innskudd per måned, antall år/ mnd. du sparer
+
 def sparekalkulator():
+    # Spør om oppstarts beløp, innskudd per måned, antall år/ mnd. du sparer
     startbelop = float(input("Skriv inn startbeløp: "))
     innskudd = float(input("Skriv inn innskudd per måned: "))
     årlig_rente = float(input("Skriv inn årlig rente i prosent: "))
@@ -22,10 +23,16 @@ def sparekalkulator():
         print(f"Etter {år} år: {belop_etter_år:.2f} kr")
         sluttsum = belop_etter_år
 
+    # Utregning for sluttsum.
     totalt_innskudd = startbelop + innskudd * 12 * antall_år
+    # Utregning for totalt opptjent rente.
     opptjent_rente = sluttsum - totalt_innskudd
-    # Sluttsum
 
-    # Totalt opptjent rente
+    print(f"Sluttsum etter {antall_år} år: {sluttsum:.2f} kr")
+    print(f"Totalt opptjent rente: {opptjent_rente:.2f} kr")
+    # :.2f gjør sånn at jeg ikke får mer enn 2 desimaler.
+    
+
+    
 
 
