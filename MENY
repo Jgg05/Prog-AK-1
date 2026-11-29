@@ -24,3 +24,58 @@ dekorasjon2 = "¤" * 60
 #     la bruker kjøre samme kalkulator eller gå tilbake til menyen.
 # 16. Hvis valg er ugyldig, print "Ugyldig valg, prøv igjen."
 # 17. Når brukeren velger å avslutte programmet, print "Takk for at du brukte kalkulatorprogrammet!" og avslutt programmet.
+
+# Programmet skriver ut menyen og lar brukeren velge mellom de 8 kalkulatorene.
+print(dekorasjon2)
+print("Velkommen til kalkulatoren!")
+print(dekorasjon)
+print("Menyvalg:")
+print("1. Momskalkulator")
+print("2. Vekselkurskalkulator")
+print("3. Inflasjonskalkulator")
+print("4. Sparekalkulator")
+print("5. Lånekalkulator")
+print("6. Budsjett og personlig økonomi kalkulator")
+print("7. Skattekalkulator")
+print("8. Pensjon og livslønn kalkulator")
+print("9. Avslutt programmet")
+print(dekorasjon)
+
+# Spør brukeren om valg
+valg = input("Skriv inn tallet for kalkulatoren du vil bruke (1-9): ")
+
+if valg == "1":
+    import Oppg1_Momskalkulator
+    Oppg1_Momskalkulator.momskalkulator()
+
+elif valg == "2":
+    import Oppg2_Vekselkurskalkulator
+    Oppg2_Vekselkurskalkulator.vekselkurser()
+
+elif valg == "3":
+    import Oppg3_Inflasjonskalkulator
+    Oppg3_Inflasjonskalkulator.inflasjonskalkulator()
+
+elif valg == "4":
+    import Oppg4_Sparekalkulator
+    Oppg4_Sparekalkulator.sparekalkulator()
+
+elif valg == "5":
+    import Oppg5_Lånekalkulator
+    Oppg5_Lånekalkulator.lånekalkulator()
+
+elif valg == "6":
+    import Oppg6_Budsjett_og_personlig_økonomi_kalkulator
+    Oppg6_Budsjett_og_personlig_økonomi_kalkulator.budsjett_og_personlig_økonomi_kalkulator()
+
+elif valg == "7":
+    import Oppg7_Skattekalkulator
+    Oppg7_Skattekalkulator.skattekalkulator()
+
+elif valg == "8":
+    import Oppg8_Pensjon_og_livslønn_kalkulator
+    Oppg8_Pensjon_og_livslønn_kalkulator.pensjon_og_livslønn_kalkulator()
+
+elif valg == "9":
+    print("Takk for at du brukte kalkulatorprogrammet!")
+    exit()
