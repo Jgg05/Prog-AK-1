@@ -44,7 +44,7 @@ def momskalkulator():
             except EOFError:
                 print("Ugyldig input.")
                 continue
-
+            # 
             if moms_med == "ja":
                 inkl_moms.append(1)
                 break
