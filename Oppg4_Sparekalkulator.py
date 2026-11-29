@@ -18,7 +18,7 @@ def sparekalkulator():
     opptjent_rente = sluttsum - totalt_innskudd
 
     for år in range(1, antall_år + 1):
-        # Beregn beløpet etter hvert år med innskudd og rente
+        # Beregner beløpet etter hvert år med innskudd og rente
         belop_etter_år = startbelop * (1 + årlig_rente / 100) ** år + innskudd * 12 * ((1 + årlig_rente / 100) ** år - 1) / (årlig_rente / 100)
         print(f"Etter {år} år: {belop_etter_år:.2f} kr")
         sluttsum = belop_etter_år
