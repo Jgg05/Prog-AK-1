@@ -4,6 +4,7 @@
 # Dekorasjon for å lage en visuell separasjon i menyen
 dekorasjon = "¨" * 60
 dekorasjon2 = "¤" * 60
+dekorasjon3 = "=" * 60
 
 # Programmet skriver ut menyen og lar brukeren velge mellom de 8 kalkulatorene.
 while True:
