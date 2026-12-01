@@ -46,4 +46,100 @@
 
 
 def budsjett_og_personlig_økonomi_kalkulator():
-    print("Budsjettkalkulatoren er ikke ferdig implementert ennå.")
+    # setter opp kategorier for utgifter
+    utgifts_kategorier = {
+        "bolig": 0,
+        "strøm": 0,
+        "mat": 0,
+        "transport": 0,
+        "telefon/internett": 0,
+        "forsikring": 0,
+        "helse": 0,
+        "fritid": 0,
+        "andre utgifter": 0
+    }
+
+    # Variabel som har største utgift
+    største_utgift = None
+    største_utgift_beløp = None
+
+    # Starter kalkulatoren, setter opp dekorasjonene og printer velkomstmelding.
+    dekorasjon = "¨" * 60
+    dekorasjon2 = "¤" * 60
+    dekorasjon3 = "=" * 60
+    print(dekorasjon2)
+    print("Velkommen til Budsjett og personlig økonomi kalkulatoren!")
+    print(dekorasjon)
+    print("Budsjettet gjelder én måned.")
+    print(dekorasjon)
+
+    # Spør bruker om månedlig inntekt, Kontroller at den er et gyldig tall større enn 0.
+    while True:
+        try:
+            inntekt = float(input("Hva er din månedlige inntekt? "))
+            if inntekt <= 0:
+                print("Vennligst oppgi en gyldig inntekt (et positivt tall).")
+            else:
+                break
+        except ValueError:
+            print("Vennligst oppgi en gyldig tallverdi.")
+
+    # Spør bruker om månedlige utgifter for hver kategori, Kontroller at beløpet er et gyldig tall og ikke negativt. Lar bruker "skippe" en kategori ved å skrive 0.
+    for kategori in utgifts_kategorier:
+        while True:
+            try:
+                utgift = float(input(f"Hva er din månedlige utgift for {kategori}? skriv 0 hvis du ikke har noen utgifter i denne kategorien. "))
+                if utgift < 0:
+                    print("Vennligst oppgi en gyldig utgift (et positivt tall).")
+                else:
+                    utgifts_kategorier[kategori] = utgift
+                    break
+            except ValueError:
+                print("Vennligst oppgi en gyldig tallverdi.")
+
+    # Kalkulerer sum av utgifter, månedsresultat, årsinntekt, årsutgifter og årsresultat.
+    sum_utgifter = sum(utgifts_kategorier.values())
+    månedsresultat = inntekt - sum_utgifter
+    årsinntekt = inntekt * 12
+    årsutgifter = sum_utgifter * 12
+    årsresultat = månedsresultat * 12
+
+    # Viser resultater
+    print(dekorasjon3)
+    print("  RESULTATER")
+    print(dekorasjon3)
+
+    print("\n--- Inntekt ---")
+    print(f"Månedsinntekt: {inntekt:.2f} kr")
+    print(f"Årsinntekt: {årsinntekt:.2f} kr")
+
+    print("\n--- Utgifter ---")
+    for kategori, utgift in utgifts_kategorier.items():
+        print(f"{kategori}: {utgift:.2f} kr")
+    print(f"Totalt utgifter: {sum_utgifter:.2f} kr")
+    print(f"Årsutgifter: {årsutgifter:.2f} kr")
+
+    print("\n--- Resultat ---")
+    print(f"Månedsresultat: {månedsresultat:.2f} kr")
+    print(f"Årsresultat: {årsresultat:.2f} kr")
+
+    # Viser anbefelinger på sparing eller kutt i utgifter basert på resultatene.
+    print("\n--- Anbefalinger ---")
+    if månedsresultat < 0:
+        print("Du har et underskudd i budsjettet. Vurder å kutte ned på utgifter")
+        for kategori, utgift in utgifts_kategorier.items():
+            if største_utgift_beløp is None or utgift > største_utgift_beløp:
+                største_utgift_beløp = utgift
+                største_utgift = kategori
+
+############################################################################
+# Det er mulig å bruke denne koden for å fjerne mellomrom og ikke-brytende mellomrom fra inntekts-tekst,
+# men det er ikke implementert i denne versjonen da det er utenfor PE1.
+# Koden gjør det mulig for bruker å skrive inn inntekt med mellomrom eller ikke-brytende mellomrom,
+# og programmet vil fortsatt kunne tolke det som et tall.
+
+# inntekt_tekst = inntekt_tekst.replace(" ", "")
+# inntekt_tekst = inntekt_tekst.replace("\u00a0", "")
+
+# Med denne koden er det også sett for seg at variabelen inntekt byttes med inntekt_tekst + flere endringer.
+############################################################################
