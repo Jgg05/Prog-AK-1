@@ -132,6 +132,11 @@ def budsjett_og_personlig_økonomi_kalkulator():
                 største_utgift_beløp = utgift
                 største_utgift = kategori
 
+    else:
+        print("Du har et overskudd i budsjettet. Vurder å sette av penger til sparing.")
+    print(dekorasjon3)
+    print(dekorasjon2)
+
 ############################################################################
 # Det er mulig å bruke denne koden for å fjerne mellomrom og ikke-brytende mellomrom fra inntekts-tekst,
 # men det er ikke implementert i denne versjonen da det er utenfor PE1.

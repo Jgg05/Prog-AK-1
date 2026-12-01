@@ -30,45 +30,90 @@ def inflasjonskalkulator():
                 continue
             break
         except ValueError:
-            print("Ugyldig input. Vennligst skriv inn et tall.")
+            print("Ugyldig input. Vennligst skriv inn et tall uten mellomrom.")
 
     # Spør bruker om antall år, sjekker om input er gyldig og håndterer feil.
     while True:
         try:
             antall_år = int(input("Skriv inn antall år: "))
-            if antall_år < 0:
-                print("Antall år kan ikke være negativt. Prøv igjen.")
+            if antall_år <= 0:
+                print("Antall år må være positivt. Prøv igjen.")
                 continue
             break
         except ValueError:
             print("Ugyldig input. Vennligst skriv inn et heltall.")
 
-    # Spør bruker om inflasjonsrate, sjekker om input er gyldig og håndterer feil.
+    # Spør om inflasjonsraten er den samme hvert år.
     while True:
-        try:
-            inflasjonsrate = float(input("Skriv inn inflasjonsraten i prosent (f.eks. 2 for 2%): "))
-            if inflasjonsrate < 0:
-                print("Inflasjonsraten kan ikke være negativ. Prøv igjen.")
-                continue
+        samme_inflasjon = input("Er inflasjonsraten den samme for hvert år? (ja/nei): ").strip().lower()
+        if samme_inflasjon in ("ja", "nei"):
             break
-        except ValueError:
-            print("Ugyldig input. Vennligst skriv inn et tall.")
+        print("Skriv enten ja eller nei.")
 
+    årlige_inflasjonsrater = []
 
-    # Kalkulerer økning for hvert år og skriver ut resultatet.
-    for år in range(1, antall_år + 1):
-        pris = pris * (1 + inflasjonsrate / 100)
+    #kjører om bruker svarer ja på om inflasjonsraten er det samme hvert år.
+    if samme_inflasjon == "ja":
+        while True:
+            try:
+                inflasjonsrate = float(input("Skriv inn inflasjonsraten i prosent (f.eks. 2 for 2%): "))
+                if inflasjonsrate < 0:
+                    print("Inflasjonsraten kan ikke være negativ. Prøv igjen.")
+                    continue
+                break
+            except ValueError:
+                print("Ugyldig input. Vennligst skriv inn et tall.")
 
-    # Kalkulerer prisstigning i prosent etter antall år.
-    prisstigning = (pris - pris / (1 + inflasjonsrate / 100) ** antall_år) / (pris / (1 + inflasjonsrate / 100) ** antall_år) * 100
+        årlige_inflasjonsrater = [inflasjonsrate] * antall_år
+    # Kjører om bruker svarer nei på om inflasjonsraten er det samme hvert år, og spør om inflasjonsraten for hvert år.
+    else:
+        for år in range(1, antall_år + 1):
+            while True:
+                try:
+                    inflasjonsrate = float(input(f"Skriv inn inflasjonsraten for år {år} i prosent: "))
+                    if inflasjonsrate < 0:
+                        print("Inflasjonsraten kan ikke være negativ. Prøv igjen.")
+                        continue
+                    break
+                except ValueError:
+                    print("Ugyldig input. Vennligst skriv inn et tall.")
 
-    # Viser resultatene
+            årlige_inflasjonsrater.append(inflasjonsrate)
+
+    # Kalkulerer økning for hvert år og lagrer prisen i en listefor utskrift.
+    startpris = pris
+    kumulativ_faktor = 1
+
+    # Lager en overskrift for resultatene
     print(dekorasjon3)
     print("  RESULTATER")
     print(dekorasjon3)
+    # Lager en tabell for å vise inflasjon, fremtidig pris og kjøpekraft for hvert år.
+    print(f"{'År':<5} {'Inflasjon':<12} {'Fremtidig pris':<18} {'Kjøpekraft':<15}")
 
-    print("\n---Utvikling år for år---")
-    print(f"Prisen på varen etter {år} år er {pris:.2f} kr")
+    for år, inflasjonsrate in enumerate(årlige_inflasjonsrater, start=1):
+        kumulativ_faktor *= 1 + inflasjonsrate / 100
+        fremtidig_pris = startpris * kumulativ_faktor
+        kjøpekraft = startpris / kumulativ_faktor
+
+        print(
+            f"{år:<5} "
+            f"{inflasjonsrate:<12.2f}% "
+            f"{fremtidig_pris:<18.2f} kr "
+            f"{kjøpekraft:.2f} kr"
+        )
+
+    samlet_prisstigning = (kumulativ_faktor - 1) * 100
+
+    # Kalkulerer prisstigning i prosent etter antall år.
+    if startpris == 0:
+        prisstigning = 0
+    else:
+        prisstigning = (pris - startpris) / startpris * 100
+    # Legger sammen alle års inflasjonsrater
+    samlet_prisstigning = sum(årlige_inflasjonsrater)  
 
     print("\n--- prisstigning i % ---")
-    print(f"Prisstigningen etter {antall_år} år er {prisstigning:.2f} %")
+    print(f"Samlet prisstigning: {samlet_prisstigning:.2f} %")
+    print(dekorasjon3)
+    print(dekorasjon2)
