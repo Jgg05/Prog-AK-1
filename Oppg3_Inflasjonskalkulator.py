@@ -2,14 +2,6 @@
 # Spør om prisen på varen og antall år, Kalkulerer økning over tid,
 # viser økning for hvert år du velger grensa
 
-# Pseudokode:
-# 1. Skrive ut en velkomstmelding
-# 2. Spør om prisen på varen
-# 3. Spør om antall år
-# 4. Spør om inflasjonsrate
-# 5. Kalkuler økning for hvert år
-# 6. Skriv ut Prisen på varen etter x år er y kr
-
 
 def inflasjonskalkulator():
     # Starter kalkulatoren, setter opp dekorasjonene og printer velkomstmelding.
@@ -110,10 +102,19 @@ def inflasjonskalkulator():
         prisstigning = 0
     else:
         prisstigning = (pris - startpris) / startpris * 100
-    # Legger sammen alle års inflasjonsrater
-    samlet_prisstigning = sum(årlige_inflasjonsrater)  
 
+    # Lager en overskrift for prisstigning i prosent og viser samlet prisstigning etter antall år.
     print("\n--- prisstigning i % ---")
     print(f"Samlet prisstigning: {samlet_prisstigning:.2f} %")
     print(dekorasjon3)
     print(dekorasjon2)
+
+
+
+# Pseudokode:
+# 1. Skrive ut en velkomstmelding
+# 2. Spør om prisen på varen
+# 3. Spør om antall år
+# 4. Spør om inflasjonsrate
+# 5. Kalkuler økning for hvert år
+# 6. Skriv ut Prisen på varen etter x år er y kr
