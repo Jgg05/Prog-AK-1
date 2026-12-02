@@ -46,7 +46,7 @@ def momskalkulator():
             except EOFError:
                 print("Ugyldig input.")
                 continue
-            # 
+            # her velger man hvilken utregning som jeg definerte på toppen
             if moms_med == "ja":
                 inkl_moms.append(1)
                 break
@@ -66,6 +66,7 @@ def momskalkulator():
 
     print(dekorasjon)
 
+    # utregning og print av mae dog uten moms og samlet momskostnad.
     for i in range(len(varepris)):
         if inkl_moms[i] == 1:
             total_u_moms = uten_moms(varepris[i], momsliste[i])
@@ -80,6 +81,7 @@ def momskalkulator():
 
         print(dekorasjon)
 
+        # Utregning for bare moms, for å vise hvor mange kr moms som er betalt.
         total += total_m_moms
         if momsliste[i] == 12:
             moms_12 += total_m_moms - total_u_moms
@@ -88,6 +90,7 @@ def momskalkulator():
         elif momsliste[i] == 25:
             moms_25 += total_m_moms - total_u_moms
 
+    # Printer ut hvilken momsprosent som er valgt
     print(f"Totalsummen ble: {total}kr")
     if moms_12 > 0:
         print(f"Hvor mange kroner du betalte tilsammen på 12% momssats: {moms_12}kr")
