@@ -6,13 +6,13 @@ def sparekalkulator():
     dekorasjon2 = "¤" * 60
 
     print(dekorasjon)
-    print("Velkommen til skattekalkulatoren!")
+    print("Velkommen til sparekalkulatoren!")
     print(dekorasjon)
     
     # Spør om oppstarts beløp, innskudd per måned, antall år/ mnd. du sparer
     startbelop = float(input("Skriv inn startbeløp: "))
     innskudd = float(input("Skriv inn innskudd per måned: "))
-    årlig_rente = float(input("Skriv inn årlig rente i prosent: "))
+    årlig_rente = float(input("Skriv inn årlig rente i prosent (Desimaltall skrives med punktum!): "))
     antall_år = int(input("Skriv inn antall år du sparer: "))
 
     print(dekorasjon)
