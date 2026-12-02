@@ -5,8 +5,10 @@ def sparekalkulator():
     dekorasjon = "¨" * 60
     dekorasjon2 = "¤" * 60
 
+    print(dekorasjon)
     print("Velkommen til skattekalkulatoren!")
     print(dekorasjon)
+    
     # Spør om oppstarts beløp, innskudd per måned, antall år/ mnd. du sparer
     startbelop = float(input("Skriv inn startbeløp: "))
     innskudd = float(input("Skriv inn innskudd per måned: "))
