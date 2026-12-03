@@ -1,0 +1,38 @@
+# Oppg2 Vekselautomat KAIF
+
+def vekselautomat():
+    dekorasjon = "¨" * 60
+
+    try:
+        pris = int(input("Hvor mye koster varen din? "))
+        belop = int(input("Hvor mye betaler du med? "))
+    except (ValueError, EOFError):
+        print("Ugyldig tall.")
+        return
+
+    sum = belop - pris
+
+    print(dekorasjon)
+    print("Du skal få tilbake", sum, "kr.")
+
+    denominasjoner = [
+        (1000, "tusenlapp"),
+        (500, "femhundrelapp"),
+        (200, "tohundrelapp"),
+        (100, "hundrelapp"),
+        (50, "femtilapp"),
+        (20, "tjuekroner"),
+        (10, "tikroner"),
+        (5, "femkroner"),
+        (1, "enkroner"),
+    ]
+
+    rest = sum
+    print("Du får:")
+
+    for verdi, navn in denominasjoner:
+        antall = rest // verdi
+        rest %= verdi
+
+        if antall > 0:
+            print(antall, navn)

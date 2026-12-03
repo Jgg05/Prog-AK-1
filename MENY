@@ -1,0 +1,101 @@
+# MENY
+# Programmet viser meny som lar brukeren velge mellom de 8 kalkulatorene som er laget i de andre oppgavene.
+
+# Dekorasjon for å lage en visuell separasjon i menyen
+dekorasjon = "¨" * 60
+dekorasjon2 = "¤" * 60
+dekorasjon3 = "=" * 60
+
+# Programmet skriver ut menyen og lar brukeren velge mellom de 8 kalkulatorene.
+while True:
+    print(dekorasjon2)
+    print("Velkommen til kalkulatoren!")
+    print(dekorasjon)
+    print("Menyvalg:")
+    print("1. Momskalkulator")
+    print("2. Vekselautomat")
+    print("3. Inflasjonskalkulator")
+    print("4. Sparekalkulator")
+    print("5. Lønnskalkulator")
+    print("6. Budsjett og personlig økonomi kalkulator")
+    print("7. Skattekalkulator")
+    print("8. Pensjon og livslønn kalkulator")
+    print("9. Avslutt programmet")
+    print(dekorasjon)
+
+    # Spør brukeren om valg og håndterer om brukeren skriver inn noe som ikke er et tall eller et tall utenfor 1-9.
+    try:
+        valg = int(input("Skriv inn tallet for kalkulatoren du vil bruke (1-9): "))
+    except ValueError:
+        print("Ugyldig valg, skriv inn et tall fra 1 til 9.")
+        continue
+
+    # Sjekker om valget er utenfor 1-9 og ber brukeren prøve igjen.
+    if valg not in range(1, 10):
+        print("Ugyldig valg, skriv inn et tall fra 1 til 9.")
+        continue
+
+    # Kjører kalkulatoren basert på brukerens valg.
+    if valg == 1:
+        from Oppg1_Momskalkulator import momskalkulator
+        momskalkulator()
+    elif valg == 2:
+        from Oppg2_Vekselautomat import vekselautomat
+        vekselautomat()
+    elif valg == 3:
+        from Oppg3_Inflasjonskalkulator import inflasjonskalkulator
+        inflasjonskalkulator()
+    elif valg == 4:
+        from Oppg4_Sparekalkulator import sparekalkulator
+        sparekalkulator()
+    elif valg == 5:
+        from Oppg5_Lønnskalkulator import lønnskalkulator
+        lønnskalkulator()
+    elif valg == 6:
+        from Oppg6_Budsjett_og_personlig_økonomi_kalkulator import budsjett_og_personlig_økonomi_kalkulator
+        budsjett_og_personlig_økonomi_kalkulator()
+    elif valg == 7:
+        from Oppg7_Skattekalkulator import skattekalkulator
+        skattekalkulator()
+    elif valg == 8:
+        from Oppg8_Pensjon_og_livslønn_kalkulator import pensjon_og_livslønn_kalkulator
+        pensjon_og_livslønn_kalkulator()
+    # Kjøres hvis brukeren velger å avslutte programmet.
+    elif valg == 9:
+        print("Takk for at du brukte kalkulatorprogrammet!")
+        break
+
+    # Etter hver kalkulator er kjørt spørres brukeren om de vil
+    # kjøre kalkulatoren på nytt eller gå tilbake til menyen. Feil håndteres hvis brukeren skriver noe annet enn ja eller nei.
+    while valg != 9:
+        try:
+            igjen = input("Vil du kjøre kalkulatoren på nytt? (ja/nei): ").strip().lower()
+        except (EOFError, KeyboardInterrupt):
+            print("Avslutter programmet.")
+            valg = 9
+            break
+
+        # Hvis brukeren skriver ja, kjøres kalkulatoren på nytt. Hvis nei, går brukeren tilbake til menyen.
+        if igjen == "ja":
+            if valg == 1:
+                momskalkulator()
+            elif valg == 2:
+                vekselautomat()
+            elif valg == 3:
+                inflasjonskalkulator()
+            elif valg == 4:
+                sparekalkulator()
+            elif valg == 5:
+                lønnskalkulator()
+            elif valg == 6:
+                budsjett_og_personlig_økonomi_kalkulator()
+            elif valg == 7:
+                skattekalkulator()
+            elif valg == 8:
+                Oppg8_Pensjon_og_livslønn_kalkulator.pensjon_og_livslønn_kalkulator()
+        elif igjen == "nei":
+            print(dekorasjon)
+            print("Tilbake til menyen.")
+            break
+        else:
+            print("Ugyldig svar, skriv inn ja eller nei.")
