@@ -71,7 +71,7 @@ def inflasjonskalkulator():
 
             årlige_inflasjonsrater.append(inflasjonsrate)
 
-    # Kalkulerer økning for hvert år og lagrer prisen i en listefor utskrift.
+    # Kalkulerer økning for hvert år
     startpris = pris
     kumulativ_faktor = 1
 
@@ -82,6 +82,7 @@ def inflasjonskalkulator():
     # Lager en tabell for å vise inflasjon, fremtidig pris og kjøpekraft for hvert år.
     print(f"{'År':<5} {'Inflasjon':<12} {'Fremtidig pris':<18} {'Kjøpekraft av startbeløpet':<28}")
 
+    # Kalkulerer fremtidig pris og kjøpekraft for hvert år basert på inflasjonsraten.
     for år, inflasjonsrate in enumerate(årlige_inflasjonsrater, start=1):
         kumulativ_faktor *= 1 + inflasjonsrate / 100
         fremtidig_pris = startpris * kumulativ_faktor
@@ -99,12 +100,13 @@ def inflasjonskalkulator():
     # Lager samlet visning av prisstigning etter antall år.
     print("\n--- prisstigning i % ---")
     print(f"Samlet prisstigning: {samlet_prisstigning:.2f} %")
-    print(dekorasjon3)
-    print(dekorasjon2)
 
     # Legger til utskrift av fremtidig pris og kjøpekraft i dagens kroner
-    print(f"\nFremtidig pris etter perioden: {fremtidig_pris:.2f} kr")
+    print("\n--- Fremtidig pris og kjøpekraft ---")
+    print(f"Fremtidig pris etter perioden: {fremtidig_pris:.2f} kr")
     print(f"Kjøpekraft i dagens kroner: {kjøpekraft:.2f} kr")
+    print(dekorasjon3)
+    print(dekorasjon2)
 
 
 # Pseudokode:
