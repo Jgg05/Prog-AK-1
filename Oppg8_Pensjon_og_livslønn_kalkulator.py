@@ -87,7 +87,7 @@ def pensjon_og_livslønn_kalkulator():
 
         # Viser år 1, 5, 10, 15 og det siste arbeidsåret.
         if arbeidsar == 1 or arbeidsar == 5 or arbeidsar == 10 or arbeidsar == 15 or arbeidsar == antall_arbeidsar:
-            print(str(alder) + "          " + str(arbeidsar) + "              " + str(round(lonn, 2)) + " kr")
+            print(alder, arbeidsar, int(lonn), "kr")
 
         # Eksisterende pensjonssparing får årets avkastning før årets innskudd.
         pensjonsbeholdning = pensjonsbeholdning * (1 + avkastning)
@@ -103,13 +103,13 @@ def pensjon_og_livslønn_kalkulator():
     pensjon_per_maned = pensjon_per_ar / 12
 
     print("\nRESULTAT")
-    print("Siste årslønn før pensjon: " + str(round(siste_ars_lonn, 2)) + " kr")
-    print("Samlet arbeidsinntekt før skatt: " + str(round(samlet_inntekt, 2)) + " kr")
-    print("Estimert pensjonsbeholdning ved " + str(pensjonsalder) + " år: "
-          + str(round(pensjonsbeholdning, 2)) + " kr")
+    print("Siste årslønn før pensjon:", int(siste_ars_lonn), "kr")
+    print("Samlet arbeidsinntekt før skatt:", int(samlet_inntekt), "kr")
+    print("Estimert pensjonsbeholdning ved", pensjonsalder, "år:",
+          int(pensjonsbeholdning), "kr")
     print("Pensjonen fordeles jevnt fram til fast uttaksalder på 85 år.")
-    print("Estimert pensjon per år: " + str(round(pensjon_per_ar, 2)) + " kr")
-    print("Estimert pensjon per måned: " + str(round(pensjon_per_maned, 2)) + " kr")
+    print("Estimert pensjon per år:", int(pensjon_per_ar), "kr")
+    print("Estimert pensjon per måned:", int(pensjon_per_maned), "kr")
     print("Beregningen inkluderer ikke skatt eller folketrygd (NAV).")
     print("Det beregnes ikke avkastning etter pensjonsalder.")
 
