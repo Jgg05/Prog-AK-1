@@ -67,6 +67,7 @@ def budsjett_og_personlig_økonomi_kalkulator():
     print("  RESULTATER")
     print(dekorasjon3)
 
+    # Viser inntekt per måned og år.
     print("\n--- Inntekt ---")
     print(f"Månedsinntekt: {inntekt:.2f} kr")
     print(f"Årsinntekt: {årsinntekt:.2f} kr")
@@ -80,9 +81,10 @@ def budsjett_og_personlig_økonomi_kalkulator():
     print(f"Totalt utgifter: {sum_utgifter:.2f} kr")
     print(f"Årsutgifter: {årsutgifter:.2f} kr")
 
+    # Viser hva bruker har igjen i måneden og hvis det er samme utregnet for hele året. 
     print("\n--- Resultat ---")
     print(f"Månedsresultat: {månedsresultat:.2f} kr")
-    print(f"Årsresultat: {årsresultat:.2f} kr")
+    print(f"Årsresultat med samme månedsresultat: {årsresultat:.2f} kr")
 
     # Viser anbefelinger på kutt i utgifter basert på resultatene.
     print("\n--- Anbefalinger ---")
