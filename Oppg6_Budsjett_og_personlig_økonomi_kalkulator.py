@@ -81,7 +81,7 @@ def budsjett_og_personlig_økonomi_kalkulator():
     print(f"Månedsresultat: {månedsresultat:.2f} kr")
     print(f"Årsresultat: {årsresultat:.2f} kr")
 
-    # Viser anbefelinger på sparing eller kutt i utgifter basert på resultatene.
+    # Viser anbefelinger på kutt i utgifter basert på resultatene.
     print("\n--- Anbefalinger ---")
     if månedsresultat < 0:
         print("Du har et underskudd i budsjettet. Vurder å kutte ned på utgifter")
@@ -90,9 +90,13 @@ def budsjett_og_personlig_økonomi_kalkulator():
                 største_utgift_beløp = utgift
                 største_utgift = kategori
         print(f"Største utgiftspost er {største_utgift}: {største_utgift_beløp:.2f} kr per måned.")
-
+    # Viser anbefalinger for sparing hvis det er et overskudd i budsjettet.
     else:
+        anbefalt_sparing_min = inntekt * 0.10
+        anbefalt_sparing_maks = inntekt * 0.20
         print("Du har et overskudd i budsjettet. Vurder å sette av penger til sparing.")
+        print(f"Anbefalt sparebeløp per måned: {anbefalt_sparing_min:.2f} kr - {anbefalt_sparing_maks:.2f} kr")
+
     print(dekorasjon3)
     print(dekorasjon2)
 
