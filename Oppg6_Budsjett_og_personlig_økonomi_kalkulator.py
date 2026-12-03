@@ -89,6 +89,7 @@ def budsjett_og_personlig_økonomi_kalkulator():
             if største_utgift_beløp is None or utgift > største_utgift_beløp:
                 største_utgift_beløp = utgift
                 største_utgift = kategori
+        print(f"Største utgiftspost er {største_utgift}: {største_utgift_beløp:.2f} kr per måned.")
 
     else:
         print("Du har et overskudd i budsjettet. Vurder å sette av penger til sparing.")
