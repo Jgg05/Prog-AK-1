@@ -61,7 +61,7 @@ def budsjett_og_personlig_økonomi_kalkulator():
     årsinntekt = inntekt * 12
     årsutgifter = sum_utgifter * 12
     årsresultat = månedsresultat * 12
-    andel = (utgift / inntekt) * 100
+
 
     # Viser resultater
     print(dekorasjon3)
@@ -77,6 +77,7 @@ def budsjett_og_personlig_økonomi_kalkulator():
     print("\n--- Utgifter ---")
     for kategori, utgift in utgifts_kategorier.items():
         if utgift > 0:
+            andel = (utgift / inntekt) * 100
             print(f"{kategori}: {utgift:.2f} kr ({andel:.1f} % av inntekten)")
     print(dekorasjon)
     print(f"Totalt utgifter: {sum_utgifter:.2f} kr")
@@ -100,8 +101,11 @@ def budsjett_og_personlig_økonomi_kalkulator():
     else:
         anbefalt_sparing_min = inntekt * 0.10
         anbefalt_sparing_maks = inntekt * 0.20
+        årlig_anbefalt_sparing_min = anbefalt_sparing_min * 12
+        årlig_anbefalt_sparing_maks = anbefalt_sparing_maks * 12
         print("Du har et overskudd i budsjettet. Vurder å sette av penger til sparing.")
         print(f"Anbefalt sparebeløp per måned: {anbefalt_sparing_min:.2f} kr - {anbefalt_sparing_maks:.2f} kr")
+        print(f"Anbefalt sparebeløp per år: {årlig_anbefalt_sparing_min:.2f} kr - {årlig_anbefalt_sparing_maks:.2f} kr")
 
     print(dekorasjon3)
     print(dekorasjon2)
