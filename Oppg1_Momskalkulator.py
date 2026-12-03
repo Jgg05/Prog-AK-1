@@ -1,6 +1,6 @@
 # Oppg1 Momskalkulator ISAK
 
-# Utregninger for pris
+# Utregninger for pris mod og uten moms
 def med_moms(pris, momsprosent):
     totalpris = pris * (1 + momsprosent / 100)
     return round(totalpris, 1)
@@ -66,7 +66,7 @@ def momskalkulator():
 
     print(dekorasjon)
 
-    # utregning og print av mae dog uten moms og samlet momskostnad.
+    # utregning og print av med og uten moms og samlet momskostnad.
     for i in range(len(varepris)):
         if inkl_moms[i] == 1:
             total_u_moms = uten_moms(varepris[i], momsliste[i])
