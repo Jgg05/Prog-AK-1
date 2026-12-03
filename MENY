@@ -1,6 +1,16 @@
 # MENY
 # Programmet viser meny som lar brukeren velge mellom de 8 kalkulatorene som er laget i de andre oppgavene.
 
+# Importerer kalkulatorene fra de andre filene.
+from Oppg1_Momskalkulator import momskalkulator
+from Oppg2_Vekselautomat import vekselautomat
+from Oppg3_Inflasjonskalkulator import inflasjonskalkulator
+from Oppg4_Sparekalkulator import sparekalkulator
+from Oppg5_Lønnskalkulator import lønnskalkulator
+from Oppg6_Budsjett_og_personlig_økonomi_kalkulator import budsjett_og_personlig_økonomi_kalkulator
+from Oppg7_Skattekalkulator import skattekalkulator
+from Oppg8_Pensjon_og_livslønn_kalkulator import pensjon_og_livslønn_kalkulator
+
 # Dekorasjon for å lage en visuell separasjon i menyen
 dekorasjon = "¨" * 60
 dekorasjon2 = "¤" * 60
@@ -37,28 +47,20 @@ while True:
 
     # Kjører kalkulatoren basert på brukerens valg.
     if valg == 1:
-        from Oppg1_Momskalkulator import momskalkulator
         momskalkulator()
     elif valg == 2:
-        from Oppg2_Vekselautomat import vekselautomat
         vekselautomat()
     elif valg == 3:
-        from Oppg3_Inflasjonskalkulator import inflasjonskalkulator
         inflasjonskalkulator()
     elif valg == 4:
-        from Oppg4_Sparekalkulator import sparekalkulator
         sparekalkulator()
     elif valg == 5:
-        from Oppg5_Lønnskalkulator import lønnskalkulator
         lønnskalkulator()
     elif valg == 6:
-        from Oppg6_Budsjett_og_personlig_økonomi_kalkulator import budsjett_og_personlig_økonomi_kalkulator
         budsjett_og_personlig_økonomi_kalkulator()
     elif valg == 7:
-        from Oppg7_Skattekalkulator import skattekalkulator
         skattekalkulator()
     elif valg == 8:
-        from Oppg8_Pensjon_og_livslønn_kalkulator import pensjon_og_livslønn_kalkulator
         pensjon_og_livslønn_kalkulator()
     # Kjøres hvis brukeren velger å avslutte programmet.
     elif valg == 9:
@@ -92,7 +94,7 @@ while True:
             elif valg == 7:
                 skattekalkulator()
             elif valg == 8:
-                Oppg8_Pensjon_og_livslønn_kalkulator.pensjon_og_livslønn_kalkulator()
+                pensjon_og_livslønn_kalkulator()
         elif igjen == "nei":
             print(dekorasjon)
             print("Tilbake til menyen.")
