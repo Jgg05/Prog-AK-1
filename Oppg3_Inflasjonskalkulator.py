@@ -82,7 +82,7 @@ def inflasjonskalkulator():
     print("  RESULTATER")
     print(dekorasjon3)
     # Lager en tabell for å vise inflasjon, fremtidig pris og kjøpekraft for hvert år.
-    print(f"{'År':<5} {'Inflasjon':<12} {'Fremtidig pris':<18} {'Kjøpekraft':<15}")
+    print(f"{'År':<5} {'Inflasjon':<12} {'Fremtidig pris':<18} {'Kjøpekraft av startbeløpet':<28}")
 
     for år, inflasjonsrate in enumerate(årlige_inflasjonsrater, start=1):
         kumulativ_faktor *= 1 + inflasjonsrate / 100
