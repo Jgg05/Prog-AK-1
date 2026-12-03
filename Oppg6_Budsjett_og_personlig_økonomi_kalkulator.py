@@ -71,9 +71,12 @@ def budsjett_og_personlig_økonomi_kalkulator():
     print(f"Månedsinntekt: {inntekt:.2f} kr")
     print(f"Årsinntekt: {årsinntekt:.2f} kr")
 
+    # Skriver ut utgifter per kategori som har verdi større enn 0
     print("\n--- Utgifter ---")
     for kategori, utgift in utgifts_kategorier.items():
-        print(f"{kategori}: {utgift:.2f} kr")
+        if utgift > 0:
+            print(f"{kategori}: {utgift:.2f} kr")
+    print(dekorasjon)
     print(f"Totalt utgifter: {sum_utgifter:.2f} kr")
     print(f"Årsutgifter: {årsutgifter:.2f} kr")
 
