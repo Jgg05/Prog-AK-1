@@ -15,7 +15,7 @@ def vekselautomat():
     print(dekorasjon)
     print("Du skal få tilbake", sum, "kr.")
 
-    denominasjoner = [
+    sedler_og_mynter = [
         (1000, "tusenlapp"),
         (500, "femhundrelapp"),
         (200, "tohundrelapp"),
@@ -30,7 +30,7 @@ def vekselautomat():
     rest = sum
     print("Du får:")
 
-    for verdi, navn in denominasjoner:
+    for verdi, navn in sedler_og_mynter:
         antall = rest // verdi
         rest %= verdi
 
