@@ -36,3 +36,4 @@ def vekselautomat():
 
         if antall > 0:
             print(antall, navn)
+#
