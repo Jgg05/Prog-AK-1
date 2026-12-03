@@ -36,5 +36,9 @@ def lønnskalkulator():
         print("Ugyldig tall.")
         return
 
+    if timelønn < 0 or timer_uke < 0 or overtidstimer_mnd < 0 or overtids_tillegg < 0 or skatteprosent < 0:
+        print("Du kan ikke skrive inn negative tall.")
+        return
+
     lønnskalk(timelønn, timer_uke, overtidstimer_mnd, overtids_tillegg, skatteprosent)
 
