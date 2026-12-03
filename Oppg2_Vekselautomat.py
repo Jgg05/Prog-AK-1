@@ -9,6 +9,7 @@ def vekselautomat():
     except (ValueError, EOFError):
         print("Ugyldig tall.")
         return
+
     if pris < 0 or belop < 0:
             print("Du kan ikke skrive inn negative tall.")
             return
@@ -18,6 +19,7 @@ def vekselautomat():
     print(dekorasjon)
     print("Du skal få tilbake", sum, "kr.")
 
+    # Valørene må stå fra størst til minst for at vekselen skal beregnes riktig.
     sedler_og_mynter = [
         (1000, "tusenlapp"),
         (500, "femhundrelapp"),
@@ -33,6 +35,7 @@ def vekselautomat():
     rest = sum
     print("Du får:")
 
+    # Heltallsdivisjon finner antallet; resten blir beløpet som fortsatt må veksles.
     for verdi, navn in sedler_og_mynter:
         antall = rest // verdi
         rest %= verdi
