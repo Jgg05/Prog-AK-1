@@ -28,8 +28,6 @@ def budsjett_og_personlig_økonomi_kalkulator():
     print(dekorasjon2)
     print("Velkommen til Budsjett og personlig økonomi kalkulatoren!")
     print(dekorasjon)
-    print("Budsjettet gjelder én måned.")
-    print(dekorasjon)
 
     # Spør bruker om månedlig inntekt, Kontroller at den er et gyldig tall større enn 0.
     while True:
