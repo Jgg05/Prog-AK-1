@@ -2,13 +2,11 @@
 # Spør om prisen på varen og antall år, Kalkulerer økning over tid,
 # viser økning for hvert år du velger grensa
 
-
 def inflasjonskalkulator():
     # Starter kalkulatoren, setter opp dekorasjonene og printer velkomstmelding.
     dekorasjon = "¨" * 60
     dekorasjon2 = "¤" * 60
     dekorasjon3 = "=" * 60
-
     print(dekorasjon2)
     print("Velkommen til inflasjonskalkulatoren!")
     print(dekorasjon)
@@ -107,7 +105,6 @@ def inflasjonskalkulator():
     # Legger til utskrift av fremtidig pris og kjøpekraft i dagens kroner
     print(f"\nFremtidig pris etter perioden: {fremtidig_pris:.2f} kr")
     print(f"Kjøpekraft i dagens kroner: {kjøpekraft:.2f} kr")
-
 
 
 # Pseudokode:
