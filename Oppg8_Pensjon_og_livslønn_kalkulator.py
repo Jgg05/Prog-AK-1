@@ -74,6 +74,7 @@ def pensjon_og_livslønn_kalkulator():
     alder = startalder
     arbeidsar = 1
     lonn = startlonn
+    siste_ars_lonn = startlonn
     samlet_inntekt = 0
     pensjonsbeholdning = 0
 
@@ -92,8 +93,8 @@ def pensjon_og_livslønn_kalkulator():
         pensjonsbeholdning = pensjonsbeholdning * (1 + avkastning)
         pensjonsbeholdning = pensjonsbeholdning + lonn * sparing
 
-        if arbeidsar < antall_arbeidsar:
-            lonn = lonn * (1 + lonnsvekst)
+        siste_ars_lonn = lonn
+        lonn = lonn * (1 + lonnsvekst)
         alder = alder + 1
         arbeidsar = arbeidsar + 1
 
@@ -102,7 +103,7 @@ def pensjon_og_livslønn_kalkulator():
     pensjon_per_maned = pensjon_per_ar / 12
 
     print("\nRESULTAT")
-    print("Siste årslønn før pensjon:", int(lonn), "kr")
+    print("Siste årslønn før pensjon:", int(siste_ars_lonn), "kr")
     print("Samlet arbeidsinntekt før skatt:", int(samlet_inntekt), "kr\n")
     print("Estimert pensjonsbeholdning ved", pensjonsalder, "år:",
           int(pensjonsbeholdning), "kr")
