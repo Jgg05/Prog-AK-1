@@ -61,6 +61,7 @@ def budsjett_og_personlig_økonomi_kalkulator():
     årsinntekt = inntekt * 12
     årsutgifter = sum_utgifter * 12
     årsresultat = månedsresultat * 12
+    andel = (utgift / inntekt) * 100
 
     # Viser resultater
     print(dekorasjon3)
@@ -76,7 +77,7 @@ def budsjett_og_personlig_økonomi_kalkulator():
     print("\n--- Utgifter ---")
     for kategori, utgift in utgifts_kategorier.items():
         if utgift > 0:
-            print(f"{kategori}: {utgift:.2f} kr")
+            print(f"{kategori}: {utgift:.2f} kr ({andel:.1f} % av inntekten)")
     print(dekorasjon)
     print(f"Totalt utgifter: {sum_utgifter:.2f} kr")
     print(f"Årsutgifter: {årsutgifter:.2f} kr")
