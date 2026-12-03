@@ -9,7 +9,7 @@ def vekselautomat():
     except (ValueError, EOFError):
         print("Ugyldig tall.")
         return
-    if pris < 0 and belop < 0:
+    if pris < 0 or belop < 0:
             print("Du kan ikke skrive inn negative tall.")
             return
 
