@@ -2,24 +2,26 @@
 # Spør om nettolønn, regner resten selv. Oppgir alle avgifter og skatt man betaler,
 # viser også skattesatsen og lønn og månedslønn 
 
-# Lager en funksjon for skattekalkulatoren
+# Definerer funksjon for skattekalkulatoren
 def skattekalkulator():
-    def skattegrenser(brutto):
+    # Definerer funksjon for å beregne trinnskatt basert på bruttoinntekt inntekt
+    def skattegrenser(bruttoinntekt):
         grenser = [226100, 318300, 725050, 980100, 1467200]
         satser = [0.017, 0.04, 0.137, 0.168, 0.178]
 
         skatt = 0
         for i, sats in enumerate(satser):
             nedre_grense = grenser[i]
-            øvre_grense = grenser[i + 1] if i + 1 < len(grenser) else brutto
-            skatt += max(0, min(brutto, øvre_grense) - nedre_grense) * sats
+            øvre_grense = grenser[i + 1] if i + 1 < len(grenser) else bruttoinntekt
+            skatt += max(0, min(bruttoinntekt, øvre_grense) - nedre_grense) * sats
 
         return skatt
-
-    def les_belop(sporsmal):
+    
+    # Definerer funksjon for å lese inn beløp fra brukeren, med håndtering av ugyldig input
+    def les_beløp(spørsmål):
         while True:
             try:
-                belop = float(input(sporsmal).replace(",", "."))
+                beløp = float(input(spørsmål).replace(",", "."))
             except ValueError:
                 print("Ugyldig tall. Skriv for eksempel 350000 eller 350000,50.")
                 continue
@@ -27,19 +29,17 @@ def skattekalkulator():
                 print("\nProgrammet avsluttes fordi det ikke kom mer input.")
                 return None
 
-            if belop < 0:
+            if beløp < 0:
                 print("Beløpet kan ikke være negativt.")
             else:
-                return belop
+                return beløp
 
-    # Start
     # Definerer faste verdier
     ALMINNELIG_SKATT_PROSENT = 0.22
     TRYGDEAVGIFT_PROSENT = 0.076
     MINSTEFRADRAG_PROSENT = 0.46
     MINSTEFRADRAG_MAKS = 90000
     PERSONFRADRAG = 100000
-
 
     # Starter kalkulatoren, setter opp dekorasjonene og printer velkomstmelding.
     dekorasjon = "¨" * 60
@@ -50,8 +50,8 @@ def skattekalkulator():
     print(dekorasjon)
     
     # Spør bruker om brutto årsinntekt
-    brutto = les_belop("Skriv inn brutto årsinntekt: ")
-    if brutto is None:
+    bruttoinntekt = les_beløp("Skriv inn brutto årsinntekt: ")
+    if bruttoinntekt is None:
         return
     print(dekorasjon)
 
@@ -64,7 +64,7 @@ def skattekalkulator():
             return
 
         if har_fradrag == "ja":
-            fradrag = les_belop("Skriv inn fradrag i kroner: ")
+            fradrag = les_beløp("Skriv inn fradrag i kroner: ")
             if fradrag is None:
                 return
             break
@@ -76,23 +76,23 @@ def skattekalkulator():
     print(dekorasjon2)
 
     # Beregner minstefradrag
-    minstefradrag = brutto * MINSTEFRADRAG_PROSENT
+    minstefradrag = bruttoinntekt * MINSTEFRADRAG_PROSENT
     minstefradrag = min(minstefradrag, MINSTEFRADRAG_MAKS)
 
     # Beregner alminnelig inntekt
-    alminnelig_inntekt = brutto - minstefradrag - PERSONFRADRAG
+    alminnelig_inntekt = bruttoinntekt - minstefradrag - PERSONFRADRAG
     alminnelig_inntekt = alminnelig_inntekt - fradrag
     alminnelig_inntekt = max(alminnelig_inntekt, 0)
 
     # Beregner skatten  
     skatt_alminnelig = alminnelig_inntekt * ALMINNELIG_SKATT_PROSENT
-    trinnskatt = skattegrenser(brutto)
-    trygdeavgift = brutto * TRYGDEAVGIFT_PROSENT
+    trinnskatt = skattegrenser(bruttoinntekt)
+    trygdeavgift = bruttoinntekt * TRYGDEAVGIFT_PROSENT
 
     # Beregner total skatt, netto og skatteprosent
     total_skatt = skatt_alminnelig + trinnskatt + trygdeavgift
-    netto = brutto - total_skatt
-    skatteprosent = total_skatt / brutto * 100 if brutto > 0 else 0
+    netto = bruttoinntekt - total_skatt
+    skatteprosent = total_skatt / bruttoinntekt * 100 if bruttoinntekt > 0 else 0
 
     # Viser resultatene
     print(dekorasjon3)
@@ -100,8 +100,8 @@ def skattekalkulator():
     print(dekorasjon3)
 
     print("\n--- Inntekt ---")
-    print(f"Brutto årslønn: {brutto:.2f} kr")
-    print(f"Brutto per måned: {brutto / 12:.2f} kr")
+    print(f"bruttoinntekt årslønn: {bruttoinntekt:.2f} kr")
+    print(f"bruttoinntekt per måned: {bruttoinntekt / 12:.2f} kr")
 
     print("\n--- Fradrag ---")
     print(f"Fradrag: {fradrag:.2f} kr")
@@ -128,10 +128,10 @@ def skattekalkulator():
 # men det er ikke implementert i denne versjonen da det er utenfor PE1.
 
 # F.eks.:
-# brutto = 600000
-# print(f"Brutto årslønn: {brutto:,.2f} kr")
-# Output vil bli: Brutto årslønn: 600,000.00 kr
+# bruttoinntekt = 600000
+# print(f"bruttoinntekt årslønn: {bruttoinntekt:,.2f} kr")
+# Output vil bli: bruttoinntekt årslønn: 600,000.00 kr
 
 # for å få formatet til å bli "600 000,00 kr" kan man bruke:
-# tall = f"{brutto:,.2f}".replace(",", " ").replace(".", ",")
+# tall = f"{bruttoinntekt:,.2f}".replace(",", " ").replace(".", ",")
 ############################################################################
